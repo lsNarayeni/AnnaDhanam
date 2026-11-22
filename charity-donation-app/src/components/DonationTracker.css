@@ -1,0 +1,123 @@
+
+  
+  .tracker-panel {
+    background: #fffaf2;
+    border: 1px solid #e5d1b5;
+    border-radius: 16px;
+    padding: 24px;
+    color: #64202d;
+  }
+  
+  .tracker-panel h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+  
+  .tracker-subtitle {
+    color: #8c8178;
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+  
+  .donor-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee2d2;
+    font-size: 14px;
+  }
+  
+  .donor-row strong {
+    color: #70212f;
+    white-space: nowrap;
+  }
+  
+  .goal-amount {
+    font-size: 34px;
+    font-weight: 700;
+    margin-top: 16px;
+    color: #70212f;
+  }
+  
+  .progress-track {
+    height: 12px;
+    background: #eadfce;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 20px;
+  }
+  
+  .progress-fill {
+    height: 100%;
+    background: #70212f;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+  }
+  
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-top: 10px;
+    color: #8c8178;
+  }
+  
+  .remaining-amount {
+    margin-top: 18px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  
+  .donation-tracker {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+  }
+  
+  .tracker-panel {
+    background: #fffaf2;
+    border: 1px solid #e5d1b5;
+    border-radius: 16px;
+    padding: 24px;
+    color: #64202d;
+  }
+  
+  .donor-list {
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: #70212f #eadfce;
+  }
+  
+  .donor-list::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .donor-list::-webkit-scrollbar-track {
+    background: #eadfce;
+    border-radius: 10px;
+  }
+  
+  .donor-list::-webkit-scrollbar-thumb {
+    background: #70212f;
+    border-radius: 10px;
+  }
+  
+  .donor-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee2d2;
+    font-size: 15px;
+  }
+  
+  .donor-row strong {
+    color: #70212f;
+    white-space: nowrap;
+  }

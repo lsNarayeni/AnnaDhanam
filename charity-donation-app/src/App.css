@@ -1,0 +1,415 @@
+
+/* General */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #fff8eb;
+  color: #38251e;
+  font-family: Arial, sans-serif;
+}
+
+.app-container {
+  width: 100%;
+  overflow: hidden;
+  background: #fff8eb;
+}
+
+section {
+  scroll-margin-top: 90px;
+}
+
+/* Navigation */
+.site-header {
+  height: 82px;
+  padding: 0 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff4df;
+  border-bottom: 1px solid #e8d4b5;
+  position: relative;
+  z-index: 5;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #681d2b;
+  text-decoration: none;
+}
+
+.brand-lamp {
+  font-size: 34px;
+}
+
+.brand strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 23px;
+}
+
+.brand small {
+  display: block;
+  font-size: 13px;
+  margin-top: 3px;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: #681d2b;
+  font-weight: 600;
+  font-size: 15px;
+  transition: color 0.2s;
+}
+
+.main-nav a:hover {
+  color: #c17b20;
+}
+
+/* Hero */
+.hero-section {
+  min-height: 560px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.hero-overlay {
+  width: 100%;
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+  padding: 50px 7%;
+  background: linear-gradient(
+    90deg,
+    rgba(75, 15, 25, 0.92) 0%,
+    rgba(92, 24, 27, 0.70) 38%,
+    rgba(40, 20, 15, 0.05) 100%
+  );
+}
+
+.hero-content {
+  max-width: 590px;
+  color: #fff8eb;
+}
+
+.hero-content h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: 1.08;
+  margin: 0 0 16px;
+}
+
+.hero-content h2 {
+  color: #ffc13d;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  margin: 0;
+}
+
+.hero-divider,
+.section-decoration {
+  color: #e6a13a;
+  font-size: 38px;
+  margin: 5px 0 15px;
+}
+
+.hero-content p {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.hero-donate-button {
+  margin-top: 18px;
+  padding: 15px 30px;
+  background: #ffb51f;
+  color: #3d2118;
+  border: none;
+  border-radius: 7px;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.hero-donate-button:hover {
+  background: #ffd16c;
+  transform: translateY(-2px);
+}
+
+/* About Annadhanam */
+.about-section {
+  padding: 75px 8% 55px;
+  background: #fff8eb;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.about-text h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 3vw, 42px);
+  color: #681d2b;
+  margin: 0;
+}
+
+.about-text .section-decoration {
+  color: #a94a24;
+  margin: 4px 0 18px;
+}
+
+.about-text p {
+  font-size: 17px;
+  line-height: 1.75;
+  margin: 0 0 17px;
+  color: #3d3028;
+}
+
+.about-image img {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+}
+
+/* Seva Highlights */
+.seva-highlights {
+  max-width: 1400px;
+  margin: 45px auto 0;
+  padding: 25px 15px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #ffefd6;
+  border-radius: 20px;
+}
+
+.seva-item {
+  text-align: center;
+  padding: 10px 22px;
+  border-right: 1px solid #e8d3b4;
+}
+
+.seva-item:last-child {
+  border-right: none;
+}
+
+.seva-item span {
+  font-size: 32px;
+  color: #8a2938;
+}
+
+.seva-item h3 {
+  color: #681d2b;
+  font-family: Georgia, serif;
+  margin: 10px 0 7px;
+}
+
+.seva-item p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Donation dashboard */
+.donation-section {
+  padding: 55px 5%;
+  background: #fff5e5;
+}
+
+.donation-dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  align-items: start;
+  gap: 30px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.donation-form-column,
+.donation-tracker-column {
+  min-width: 0;
+}
+
+/* Footer */
+.site-footer {
+  background: #681d2b;
+  color: #fff4df;
+  padding: 50px 7% 0;
+}
+
+.footer-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.8fr;
+  gap: 50px;
+  padding-bottom: 40px;
+}
+
+.footer-brand > span {
+  font-size: 40px;
+}
+
+.footer-brand h2 {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  margin: 10px 0 2px;
+}
+
+.footer-brand p {
+  margin: 7px 0;
+  color: #f2d9c2;
+}
+
+.footer-content h3 {
+  font-family: Georgia, serif;
+  margin-top: 5px;
+  margin-bottom: 18px;
+  color: #ffc65b;
+}
+
+.footer-contact p {
+  line-height: 1.7;
+  color: #f2d9c2;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.footer-links a {
+  color: #f2d9c2;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: #ffc65b;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #e8d4c6;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .main-nav {
+    gap: 16px;
+  }
+
+  .about-content {
+    gap: 30px;
+  }
+
+  .donation-dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-content {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 650px) {
+  .site-header {
+    height: auto;
+    padding: 16px 5%;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .main-nav {
+    width: 100%;
+    gap: 18px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+
+  .main-nav a {
+    white-space: nowrap;
+    font-size: 13px;
+  }
+
+  .hero-section,
+  .hero-overlay {
+    min-height: 470px;
+  }
+
+  .hero-overlay {
+    padding: 35px 7%;
+    background: linear-gradient(
+      90deg,
+      rgba(75, 15, 25, 0.92),
+      rgba(75, 15, 25, 0.5)
+    );
+  }
+
+  .hero-content h1 {
+    font-size: 39px;
+  }
+
+  .hero-content h2 {
+    font-size: 22px;
+  }
+
+  .about-section {
+    padding: 45px 6%;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .seva-highlights {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px 0;
+  }
+
+  .seva-item:nth-child(2) {
+    border-right: none;
+  }
+
+  .donation-section {
+    padding: 35px 4%;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+}
