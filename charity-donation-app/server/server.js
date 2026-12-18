@@ -9,8 +9,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { Resend } from "resend";
 import { razorpay, paymentConfig } from "./paymentConfig.js";
-
-dotenv.config();
+dotenv.config({ path: "../.env" });
 
 const app = express();
 
@@ -55,45 +54,81 @@ function saveContributions(contributions) {
 }
 
 
+
 async function sendDonationEmail(contribution) {
   try {
     const { data, error } = await resend.emails.send({
-      from: "Maha Deepam Annadhanam <onboarding@resend.dev>",
+      from: "Makara Jyothi Annadhanam Seva <onboarding@resend.dev>",
       to: [process.env.RESEND_TEST_EMAIL],
-      subject: "Thank You for Your Contribution – Maha Deepam Annadhanam Seva",
+      subject: "Thank You for Your Generous Offering | Makara Jyothi Annadhanam Seva",
       html: `
-        <div style="font-family: Arial, sans-serif; color: #38251e; max-width: 600px; margin: auto; padding: 24px;">
-          <h2 style="color: #70212f;">Thank You for Your Contribution!</h2>
+        <div style="font-family: Arial, sans-serif; color: #38251e; max-width: 600px; margin: auto; padding: 30px; background: #fff8eb; border: 1px solid #ead9bd; border-radius: 12px;">
+
+          <div style="text-align: center; padding: 20px;">
+            <div style="font-size: 36px;">🪔</div>
+            <h1 style="color: #70212f; font-family: Georgia, serif;">
+              Makara Jyothi
+            </h1>
+            <h2 style="color: #70212f; font-family: Georgia, serif;">
+              Annadhanam Seva
+            </h2>
+            <p style="color: #b47a24;">A Sacred Offering of Food</p>
+          </div>
+
+          <hr style="border: 0; border-top: 1px solid #ead9bd;" />
+
+          <h2 style="color: #70212f;">
+            Thank You for Your Generous Offering!
+          </h2>
+
+          <p>Swamiye Saranam Ayyappa!</p>
 
           <p>Dear ${escapeHtml(contribution.donorName)},</p>
 
-          <p>Thank you for your generous contribution towards
-          <strong>Maha Deepam Annadhanam Seva</strong>.</p>
+          <p>
+            Thank you for your generous contribution towards
+            <strong>Makara Jyothi Annadhanam Seva</strong>.
+          </p>
 
-          <h3>Contribution Details</h3>
+          <p>
+            Your offering helps us serve food to Adiyavars
+            and share the blessings of Annadhanam during
+            this sacred occasion.
+          </p>
+
+          <p>
+            Every contribution, however small, becomes
+            a meaningful act of seva.
+          </p>
+
+          <h3 style="color: #70212f;">Your Offering Details</h3>
 
           <p><strong>Contributor:</strong> ${escapeHtml(contribution.donorName)}</p>
-          <p><strong>Amount:</strong> ₹${contribution.amount.toLocaleString("en-IN")}</p>
+          <p><strong>Contribution:</strong> ₹${contribution.amount.toLocaleString("en-IN")}</p>
           <p><strong>Amount in words:</strong> ${escapeHtml(numberToWords(contribution.amount))}</p>
           <p><strong>Date:</strong> ${new Date(contribution.createdAt).toLocaleString("en-IN")}</p>
           <p><strong>Payment Status:</strong> Successful</p>
 
-          <h3>Tax Benefits – Important Information</h3>
+          <p>
+            May Lord Ayyappa bless you and your family
+            with good health, peace, happiness and prosperity.
+          </p>
 
-          <p>Donations may be eligible for tax deduction under Section 80G,
-          subject to applicable statutory requirements and the receiving
-          organisation's eligibility and approval.</p>
+          <p>
+            With gratitude and devotion,<br/>
+            <strong>Makara Jyothi Annadhanam Seva</strong>
+          </p>
 
-          <p>Tax benefits are applicable to eligible donors in India only.
-          If you wish to claim an eligible deduction, PAN details and any
-          additional information may be requested separately through a
-          secure process.</p>
+          <hr style="border: 0; border-top: 1px solid #ead9bd;" />
 
-          <p>We sincerely appreciate your generosity and participation
-          in this seva.</p>
+          <p style="text-align: center; color: #8b7768; font-size: 12px;">
+            Feed an Adiyavar. Offer a Prayer. Share the Blessings.
+          </p>
 
-          <p>With gratitude,<br/>
-          <strong>Maha Deepam Annadhanam Seva</strong></p>
+          <p style="text-align: center; color: #8b7768; font-size: 12px;">
+            Swamiye Saranam Ayyappa!
+          </p>
+
         </div>
       `,
     });
@@ -105,11 +140,13 @@ async function sendDonationEmail(contribution) {
 
     console.log("Donation acknowledgement email sent:", data.id);
     return true;
+
   } catch (error) {
     console.error("Email sending failed:", error);
     return false;
   }
 }
+
 
 function escapeHtml(value = "") {
   return String(value).replace(/[&<>"']/g, (char) => ({
@@ -231,6 +268,78 @@ app.post("/create-order", async (req, res) => {
     });
   }
 });
+
+
+// Create UPI-only Razorpay Payment Link
+app.post("/create-payment-link", async (req, res) => {
+  try {
+    const { amount, donorName, email, phone, prayer } = req.body;
+
+    if (!Number.isInteger(amount) || amount < 51) {
+      return res.status(400).json({
+        error: "Minimum contribution is ₹51.",
+      });
+    }
+
+    if (!donorName?.trim()) {
+      return res.status(400).json({
+        error: "Contributor name is required.",
+      });
+    }
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({
+        error: "Valid email address is required.",
+      });
+    }
+
+    const paymentLink = await razorpay.paymentLink.create({
+      upi_link: true,
+      amount: amount * 100,
+      currency: "INR",
+      accept_partial: false,
+      description: "Annadhana Sevai Contribution",
+      reference_id: `ANNASEVA_${Date.now()}`,
+      customer: {
+        name: donorName.trim(),
+        email,
+        contact: phone ? `+91${phone}` : undefined,
+      },
+      notify: {
+        sms: false,
+        email: false,
+      },
+      reminder_enable: false,
+      notes: {
+        donor_name: donorName.trim(),
+        donor_email: email,
+        donor_phone: phone || "",
+        prayer_intention: prayer || "Not specified",
+      },
+    });
+
+    return res.json({
+      success: true,
+      paymentLinkId: paymentLink.id,
+      shortUrl: paymentLink.short_url,
+      amount: paymentLink.amount,
+      status: paymentLink.status,
+    });
+
+  } catch (error) {
+    console.error("UPI Payment Link creation error:", {
+      message: error.message,
+      statusCode: error.statusCode,
+      description: error.error?.description,
+      reason: error.error?.reason,
+      field: error.error?.field,
+    });
+  
+    return res.status(500).json({
+      error: error.error?.description || error.message,
+      reason: error.error?.reason,
+    });
+  }
 
 // Verify payment and save the contribution
 app.post("/verify-payment", async (req, res) => {
