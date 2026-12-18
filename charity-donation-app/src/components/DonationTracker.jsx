@@ -3,11 +3,11 @@ import { useEffect, useState } from "react";
 import "./DonationTracker.css";
 
 const initialDonors = [
-  { name: "Punitha B", amount: 510 },
-  { name: "Ramya R", amount: 51 },
-  { name: "Tejus Krishna", amount: 255 },
-  { name: "Neel Kishore", amount: 51 },
-  { name: "Aruna P", amount: 1020 },
+  { name: "Punitha B", amount: 71 },
+  { name: "Ramya R", amount: 71 },
+  { name: "Tejus Krishna", amount: 71 },
+  { name: "Neel Kishore", amount: 71 },
+  { name: "Aruna P", amount: 71 },
 ];
 
 const target = 500000;

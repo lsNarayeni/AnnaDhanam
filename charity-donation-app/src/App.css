@@ -79,7 +79,6 @@ section {
 .main-nav a:hover {
   color: #c17b20;
 }
-
 /* Hero */
 .hero-section {
   min-height: 560px;
@@ -98,15 +97,17 @@ section {
   padding: 50px 7%;
   background: linear-gradient(
     90deg,
-    rgba(75, 15, 25, 0.92) 0%,
-    rgba(92, 24, 27, 0.70) 38%,
-    rgba(40, 20, 15, 0.05) 100%
+    rgba(75, 15, 25, 0.95) 0%,
+    rgba(75, 15, 25, 0.82) 45%,
+    rgba(40, 20, 15, 0.12) 100%
   );
 }
 
 .hero-content {
   max-width: 590px;
   color: #fff8eb;
+  position: relative;
+  z-index: 1;
 }
 
 .hero-content h1 {

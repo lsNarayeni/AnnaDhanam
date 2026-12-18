@@ -1,4 +1,4 @@
-
+/*
 import { useState } from "react";
 import "./Donation.css";
 
@@ -436,4 +436,166 @@ function Donation() {
   );
 }
 
+export default Donation; */
+
+
+import { useState } from "react";
+import "./Donation.css";
+
+function Donation() {
+  const amount = 71;
+
+  const [email, setEmail] = useState("");
+  const [prayer, setPrayer] = useState("");
+  const [phone, setPhone] = useState("");
+  const [donorName, setDonorName] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const resetForm = () => {
+    setEmail("");
+    setPrayer("");
+    setPhone("");
+    setDonorName("");
+  };
+
+  const handlePayment = () => {
+    if (!donorName.trim()) {
+      alert("Please enter your name.");
+      return;
+    }
+
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+      alert("Please enter a valid 10-digit Indian mobile number.");
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      alert("Please enter a valid email address.");
+      return;
+    }
+
+    // Redirect to the existing Razorpay payment page.
+    // Payment confirmation will be handled separately.
+    setLoading(true);
+
+    window.location.href = "https://rzp.io/rzp/ojn6oa7";
+  };
+
+  return (
+    <main className="donation-page">
+      <div className="donation-card">
+
+        <div className="donation-header">
+          <span>🪔</span>
+          <h1>Mahara Jothi</h1>
+          <h2>Iyyappa Annadhana Sevai</h2>
+          <p>
+            Feed an Adiyavar. Offer a Prayer.
+            Seek Divine Blessings.
+          </p>
+        </div>
+
+        <div className="donation-content">
+
+          <h3>Annadhana Seva Contribution</h3>
+          <p>₹71 for one person for one day.</p>
+
+          <label htmlFor="donorName">
+            Contributor Name
+          </label>
+
+          <input
+            id="donorName"
+            type="text"
+            placeholder="Enter your full name"
+            value={donorName}
+            onChange={(e) => setDonorName(e.target.value)}
+          />
+
+          <label htmlFor="donorPhone">
+            Mobile Number
+          </label>
+
+          <input
+            id="donorPhone"
+            type="tel"
+            placeholder="Enter your 10-digit mobile number"
+            maxLength="10"
+            value={phone}
+            onChange={(e) =>
+              setPhone(e.target.value.replace(/\D/g, ""))
+            }
+          />
+
+          <label htmlFor="donorEmail">
+            Email Address
+          </label>
+
+          <input
+            id="donorEmail"
+            type="email"
+            placeholder="Your email address"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+
+          <label htmlFor="prayer">
+            Prayer Intention (Optional)
+          </label>
+
+          <select
+            id="prayer"
+            value={prayer}
+            onChange={(e) => setPrayer(e.target.value)}
+          >
+            <option value="">
+              Select your prayer intention
+            </option>
+            <option value="Family harmony">
+              Family harmony
+            </option>
+            <option value="Ancestral blessings">
+              Ancestral blessings
+            </option>
+            <option value="Financial relief">
+              Financial relief
+            </option>
+            <option value="Health and wellbeing">
+              Health and wellbeing
+            </option>
+            <option value="Personal prayer">
+              Personal prayer
+            </option>
+          </select>
+
+          <div className="total-section">
+            <span>Your Contribution</span>
+            <strong>₹{amount}</strong>
+            <p className="amount-in-words">
+              Rupees Seventy One Only
+            </p>
+          </div>
+
+          <button
+            type="button"
+            className="payment-button"
+            onClick={handlePayment}
+            disabled={loading}
+          >
+            {loading
+              ? "Redirecting to Razorpay..."
+              : "Proceed to Pay →"}
+          </button>
+
+          <p className="payment-note">
+            Secure payments powered by Razorpay
+          </p>
+
+        </div>
+      </div>
+    </main>
+  );
+}
+
 export default Donation;
+

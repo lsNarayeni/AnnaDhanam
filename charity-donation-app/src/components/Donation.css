@@ -195,3 +195,33 @@
   text-align: center;
   margin: 5px 0 15px;
 }
+
+.donation-form input,
+.donation-form textarea {
+  color: #333 !important;
+  background-color: #fff !important;
+  opacity: 1;
+  -webkit-text-fill-color: #333;
+}
+
+.donation-form input::placeholder {
+  color: #888;
+  opacity: 1;
+}
+
+/* Mobile number input visibility */
+.donation-content input[type="tel"],
+.donation-content input[type="tel"]:focus {
+  color: #541e29 !important;
+  -webkit-text-fill-color: #541e29 !important;
+  background-color: #fffaf2 !important;
+  opacity: 1 !important;
+  caret-color: #541e29 !important;
+  font-size: 16px;
+}
+
+.donation-content input[type="tel"]::placeholder {
+  color: #93877d !important;
+  -webkit-text-fill-color: #93877d !important;
+  opacity: 1 !important;
+}

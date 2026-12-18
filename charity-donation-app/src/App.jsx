@@ -3,7 +3,8 @@ import "./App.css";
 import Donation from "./components/Donation";
 import DonationTracker from "./components/DonationTracker";
 
-import heroImage from "./assets/maha-deepam-hero.png";
+
+import heroImage from "./assets/MakaraJyothiAnnadhanamSeva.png";
 import annadhanamImage from "./assets/annadhanam-service-illustration.png";
 
 function App() {
@@ -21,7 +22,7 @@ function App() {
         <a href="#home" className="brand">
           <span className="brand-lamp">🪔</span>
           <span>
-            <strong>Maha Deepam</strong>
+            <strong>Mahara Jyothi</strong>
             <small>Annadhanam Seva</small>
           </span>
         </a>
@@ -41,27 +42,7 @@ function App() {
         className="hero-section"
         style={{ backgroundImage: `url(${heroImage})` }}
       >
-        <div className="hero-overlay">
-          <div className="hero-content">
-            <h1>Maha Deepam<br />Annadhanam Seva</h1>
-
-            <h2>A Sacred Offering of Food</h2>
-
-            <div className="hero-divider">❧</div>
-
-            <p>
-              Feed an Adiyavar. Offer a Prayer.
-              Share the Blessings.
-            </p>
-
-            <button
-              className="hero-donate-button"
-              onClick={scrollToDonation}
-            >
-              Donate Now →
-            </button>
-          </div>
-        </div>
+   
       </section>
 
       {/* Why Annadhanam Section */}
@@ -147,38 +128,39 @@ function App() {
       </section>
 
       {/* Footer */}
-      <footer id="contact" className="site-footer">
+       
+{/* Footer */}
+<footer id="contact" className="site-footer">
+  <div className="footer-content">
 
-        <div className="footer-content">
+    <div className="footer-brand">
+      <span>🪔</span>
+      <h2>Makara Jyothi</h2>
+      <p>Annadhanam Seva</p>
+      <p>Feed an Adiyavar. Offer a Prayer. Share the Blessings.</p>
+    </div>
 
-          <div className="footer-brand">
-            <span>🪔</span>
-            <h2>Maha Deepam</h2>
-            <p>Annadhanam Seva</p>
-            <p>Feed an Adiyavar. Offer a Prayer.</p>
-          </div>
+    <div className="footer-contact">
+      <h3>Contact Us</h3>
+      <p>For campaign and donation enquiries</p>
+      <p>Email: AnnaDhanaSevaOnboarding@resend.com</p>
+    </div>
 
-          <div className="footer-contact">
-            <h3>Contact Us</h3>
-            <p>For campaign and donation enquiries</p>
-            <p>Email: Your contact email</p>
-          </div>
+    <div className="footer-links">
+      <h3>Quick Links</h3>
+      <a href="#home">Home</a>
+      <a href="#about">About Annadhanam</a>
+      <a href="#donation-section">Make a Donation</a>
+    </div>
 
-          <div className="footer-links">
-            <h3>Quick Links</h3>
-            <a href="#home">Home</a>
-            <a href="#about">About Annadhanam</a>
-            <a href="#donation-section">Make a Donation</a>
-          </div>
+  </div>
 
-        </div>
+  <div className="footer-bottom">
+    <p>© 2026 Makara Jyothi Annadhanam Seva</p>
+    <p>With devotion, compassion and gratitude.</p>
+  </div>
+</footer>
 
-        <div className="footer-bottom">
-          <p>© 2026 Maha Deepam Annadhanam Seva</p>
-          <p>With devotion, compassion and gratitude.</p>
-        </div>
-
-      </footer>
 
     </div>
   );
